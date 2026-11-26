@@ -1,5 +1,5 @@
 """
-Resume Analyzer - the screen (user interface).   Run it with:   streamlit run app.py
+Resume Analyzer
 
 All the real work happens in analyzer.py. This file only shows things on screen.
 Each page of the app is one function, so you can read them one at a time.
