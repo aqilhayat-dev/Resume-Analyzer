@@ -1,0 +1,11 @@
+[server]
+maxUploadSize = 10        # biggest PDF allowed, in MB
+
+[theme]
+primaryColor = "#2B59E6"
+backgroundColor = "#F4F6FB"
+secondaryBackgroundColor = "#FFFFFF"
+textColor = "#101B2E"
+
+[browser]
+gatherUsageStats = false

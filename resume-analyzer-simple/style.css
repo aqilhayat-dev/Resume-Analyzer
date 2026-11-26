@@ -1,0 +1,330 @@
+/* style.css - PRO look for the Resume Analyzer.
+   Each block changes ONE thing. Delete a block to undo it.
+   Colors used:  blue #2B59E6   purple #7C3AED   dark #0F172A  */
+
+/* Nice modern font (loads from the internet; if offline, a normal font is used) */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+html,
+body,
+[class*="css"],
+[data-testid="stAppViewContainer"] {
+    font-family: 'Inter', 'Segoe UI', Arial, sans-serif;
+}
+
+
+/* ---------- 1. Page background ---------- */
+
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(circle at 15% 0%, rgba(43, 89, 230, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 90% 10%, rgba(124, 58, 237, 0.12) 0%, transparent 40%),
+        #F5F7FD;
+}
+
+[data-testid="stHeader"] {
+    background: transparent;
+    /* removes the white top bar */
+}
+
+.block-container {
+    padding-top: 2.5rem;
+    max-width: 1250px;
+}
+
+/* every page slides in softly */
+.block-container>div {
+    animation: slideUp 0.5s ease both;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ---------- 2. Titles ---------- */
+
+/* big page title with blue-to-purple gradient text */
+h1 {
+    font-weight: 800;
+    font-size: 2.6rem;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, #2B59E6, #7C3AED);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+    padding-bottom: 0.6rem;
+}
+
+h2,
+h3 {
+    color: #0F172A;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+
+/* small gray text under titles */
+[data-testid="stCaptionContainer"] {
+    color: #64748B;
+}
+
+
+/* ---------- 3. Sidebar (dark menu) ---------- */
+
+[data-testid="stSidebar"] {
+    background: linear-gradient(180deg, #0F172A 0%, #1E2A5E 60%, #2B3F9E 100%);
+    box-shadow: 4px 0 24px rgba(15, 23, 42, 0.25);
+}
+
+/* all sidebar text is white (the title is plain white, not gradient) */
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] label {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF;
+    background: none;
+}
+
+[data-testid="stSidebar"] h1 {
+    font-size: 1.5rem;
+}
+
+/* menu: hide the little radio circles so it looks like a real menu */
+[data-testid="stSidebar"] [role="radiogroup"] label>div:first-child {
+    display: none;
+}
+
+[data-testid="stSidebar"] [role="radiogroup"] label {
+    padding: 10px 14px;
+    margin-bottom: 4px;
+    border-radius: 12px;
+    width: 100%;
+    transition: all 0.2s;
+    cursor: pointer;
+}
+
+/* mouse over a menu item */
+[data-testid="stSidebar"] [role="radiogroup"] label:hover {
+    background: rgba(255, 255, 255, 0.14);
+    transform: translateX(4px);
+}
+
+/* the page you are on: bright gradient */
+[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
+    background: linear-gradient(90deg, #2B59E6, #7C3AED);
+    box-shadow: 0 6px 16px rgba(43, 89, 230, 0.45);
+    font-weight: 700;
+}
+
+/* Sidebar buttons (Clear results / Clear everything): see-through blue, white text */
+[data-testid="stSidebar"] button {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border: 1px solid rgba(255, 255, 255, 0.5) !important;
+    color: white !important;
+    width: 100%;
+}
+
+[data-testid="stSidebar"] button:hover {
+    background: rgba(255, 255, 255, 0.30) !important;
+}
+
+[data-testid="stSidebar"] hr {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+
+/* ---------- 4. Number boxes (metrics) ---------- */
+
+[data-testid="stMetric"] {
+    position: relative;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.85);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 18px;
+    padding: 20px 20px 16px 20px;
+    box-shadow: 0 8px 24px rgba(30, 42, 94, 0.10);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+/* colored bar on top of every card */
+[data-testid="stMetric"]::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+    background: linear-gradient(90deg, #2B59E6, #7C3AED);
+}
+
+[data-testid="stMetric"]:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px rgba(43, 89, 230, 0.25);
+}
+
+[data-testid="stMetricLabel"] {
+    color: #64748B;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.6px;
+}
+
+[data-testid="stMetricValue"] {
+    color: #0F172A;
+    font-weight: 800;
+}
+
+
+/* ---------- 5. Buttons ---------- */
+
+.stButton>button,
+.stDownloadButton>button,
+[data-testid="stFormSubmitButton"]>button {
+    border-radius: 12px;
+    font-weight: 700;
+    padding: 0.6rem 1.6rem;
+    border: 1px solid #D5DCF0;
+    transition: all 0.2s;
+}
+
+.stButton>button:hover,
+.stDownloadButton>button:hover,
+[data-testid="stFormSubmitButton"]>button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(43, 89, 230, 0.30);
+    border-color: #2B59E6;
+}
+
+/* main buttons: blue-purple gradient with a glow */
+button[kind="primary"],
+button[kind="primaryFormSubmit"] {
+    background: linear-gradient(135deg, #2B59E6, #7C3AED);
+    color: #FFFFFF;
+    border: none;
+    box-shadow: 0 6px 18px rgba(43, 89, 230, 0.40);
+}
+
+button[kind="primary"]:hover,
+button[kind="primaryFormSubmit"]:hover {
+    box-shadow: 0 12px 28px rgba(124, 58, 237, 0.50);
+}
+
+
+/* ---------- 6. Forms and input boxes ---------- */
+
+/* the job form is a big white card */
+[data-testid="stForm"] {
+    background: #FFFFFF;
+    border: none;
+    border-radius: 22px;
+    padding: 2rem;
+    box-shadow: 0 12px 34px rgba(30, 42, 94, 0.10);
+}
+
+/* text boxes */
+[data-baseweb="input"],
+[data-baseweb="textarea"],
+[data-baseweb="select"]>div {
+    border-radius: 12px;
+    background: #F8FAFF;
+}
+
+/* blue glow when you click inside a box */
+[data-baseweb="input"]:focus-within,
+[data-baseweb="textarea"]:focus-within {
+    box-shadow: 0 0 0 3px rgba(43, 89, 230, 0.25);
+}
+
+/* file upload area */
+[data-testid="stFileUploaderDropzone"] {
+    background: linear-gradient(135deg, #FFFFFF, #EEF2FF);
+    border: 2px dashed #2B59E6;
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.2s;
+}
+
+[data-testid="stFileUploaderDropzone"]:hover {
+    background: #E8EEFF;
+    border-color: #7C3AED;
+}
+
+
+/* ---------- 7. Tables ---------- */
+
+[data-testid="stDataFrame"] {
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(30, 42, 94, 0.10);
+    border: 1px solid #E2E8F5;
+}
+
+
+/* ---------- 8. Charts ---------- */
+
+[data-testid="stVegaLiteChart"] {
+    background: #FFFFFF;
+    border-radius: 18px;
+    padding: 14px;
+    box-shadow: 0 8px 24px rgba(30, 42, 94, 0.08);
+}
+
+
+/* ---------- 9. Skill tags (the `code` words) ---------- */
+
+code {
+    background: linear-gradient(135deg, #E8EEFF, #F1E8FF);
+    color: #4A3FD0;
+    border-radius: 999px;
+    /* pill shape */
+    padding: 4px 14px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border: 1px solid #D9DEFA;
+}
+
+
+/* ---------- 10. Messages (info, success, warning, error) ---------- */
+
+[data-testid="stAlert"] {
+    border-radius: 14px;
+    border: none;
+    box-shadow: 0 4px 14px rgba(30, 42, 94, 0.08);
+}
+
+
+/* ---------- 11. Small things ---------- */
+
+hr {
+    border-color: #DCE3F5;
+}
+
+/* nicer scrollbar */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: linear-gradient(#2B59E6, #7C3AED);
+    border-radius: 10px;
+}
+
+/* hide Streamlit's own menu and footer */
+#MainMenu,
+footer {
+    visibility: hidden;
+}
